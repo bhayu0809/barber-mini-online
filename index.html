@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapiin Barbershop — Potong Rambut Rapi & Cepat</title>
+    <meta name="description"
+        content="Rapiin Barbershop — potong rambut rapi, cepat, dan mudah dihubungi lewat WhatsApp. Lihat layanan dan jam buka kami.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: #E5E7EB;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased
+        }
+
+        .rb-wrap {
+            background: #F3F4F6;
+            padding: 16px 12px 36px;
+            font-size: 14px;
+            color: #1F2937;
+            min-height: 100vh
+        }
+
+        .rb-inner {
+            max-width: 400px;
+            margin: 0 auto
+        }
+
+        /* — Cards — */
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .04)
+        }
+
+        .label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #9CA3AF;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: 12px
+        }
+
+        /* — Buttons — */
+        .btn-wa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 14px;
+            padding: 15px;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            transition: transform .15s, box-shadow .15s;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, .3)
+        }
+
+        .btn-wa:active {
+            transform: scale(.97)
+        }
+
+        .btn-maps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #fff;
+            color: #111827;
+            border: 1.5px solid #D1D5DB;
+            text-decoration: none;
+            border-radius: 14px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: background .15s
+        }
+
+        .btn-maps:active {
+            background: #F9FAFB
+        }
+
+        /* — Chip — */
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #F3F4F6;
+            color: #6B7280;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            border: 1px solid #E5E7EB
+        }
+
+        /* — Info Cepat — */
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0
+        }
+
+        .info-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #F3F4F6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0
+        }
+
+        .info-icon i {
+            font-size: 17px;
+            color: #374151
+        }
+
+        .info-text-sub {
+            font-size: 10px;
+            color: #9CA3AF;
+            margin-bottom: 1px;
+            font-weight: 500
+        }
+
+        .info-text-main {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1F2937
+        }
+
+        /* — Service Cards — */
+        .svc-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .04)
+        }
+
+        .svc-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 2px
+        }
+
+        .svc-desc {
+            font-size: 12px;
+            color: #6B7280;
+            margin-bottom: 5px
+        }
+
+        .svc-price {
+            font-size: 13px;
+            font-weight: 700;
+            color: #111827
+        }
+
+        .btn-ask {
+            background: #111827;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: opacity .15s
+        }
+
+        .btn-ask:active {
+            opacity: .8
+        }
+
+        /* — About Card — */
+        .about-card {
+            background: #111827;
+            border-radius: 20px;
+            padding: 22px 20px;
+            margin-bottom: 10px
+        }
+
+        /* — Map placeholder — */
+        .map-placeholder {
+            background: #F3F4F6;
+            border-radius: 14px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 14px;
+            border: 1px solid #E5E7EB
+        }
+
+        /* — Contact rows — */
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #F9FAFB;
+            border-radius: 12px;
+            padding: 13px 15px;
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: background .12s
+        }
+
+        .contact-row:last-child {
+            margin-bottom: 0
+        }
+
+        .contact-row.wa {
+            background: #F0FDF4
+        }
+
+        .contact-row.ig {
+            background: #FDF4FF
+        }
+
+        .contact-row.tt {
+            background: #F5F5F5
+        }
+
+        .contact-row:active {
+            background: #F3F4F6
+        }
+
+        /* — Footer — */
+        .footer {
+            text-align: center;
+            padding: 20px 0 0
+        }
+
+        /* — Avatar — */
+        .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            box-shadow: 0 2px 8px rgba(17, 24, 39, .18)
+        }
+
+        .avatar i {
+            font-size: 28px;
+            color: #fff
+        }
+
+        /* — Divider — */
+        .divider {
+            height: 1px;
+            background: #E5E7EB;
+            margin: 10px 0
+        }
+
+        /* — Desktop centered — */
+        @media(min-width:600px) {
+            body {
+                background: #D1D5DB;
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                padding: 24px 0
+            }
+
+            .rb-wrap {
+                max-width: 440px;
+                border-radius: 28px;
+                min-height: auto;
+                box-shadow: 0 8px 40px rgba(0, 0, 0, .08);
+                padding: 20px 16px 36px
+            }
+        }
+
+        /* — Open maps CTA — */
+        .btn-maps-full {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #111827;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: opacity .15s
+        }
+
+        .btn-maps-full:active {
+            opacity: .85
+        }
+    </style>
+</head>
+
+<body>
+    <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Demo landing
+        page Rapiin Barbershop — Mini Online Digytalab</h2>
+
+    <div class="rb-wrap">
+        <div class="rb-inner">
+
+            <!-- ===== 1. HERO ===== -->
+            <div class="card" style="text-align:center;padding:28px 20px 22px">
+                <div class="avatar">
+                    <i class="ti ti-scissors" aria-hidden="true"></i>
+                </div>
+                <h1 style="font-size:22px;font-weight:900;color:#111827;margin-bottom:6px;letter-spacing:-.02em">Rapiin
+                    Barbershop</h1>
+                <span class="chip"><i class="ti ti-star-filled"
+                        style="font-size:12px;color:#9CA3AF" aria-hidden="true"></i>Barbershop kecil</span>
+                <p style="font-size:13px;color:#6B7280;line-height:1.65;margin-bottom:22px;max-width:300px;margin-left:auto;margin-right:auto">
+                    Potong rambut rapi, cepat, dan mudah dihubungi lewat WhatsApp.</p>
+                <a id="cta-whatsapp-hero" class="btn-wa"
+                    href="https://wa.me/6281234567890?text=Halo%20Kak%2C%20saya%20mau%20tanya%20info%20Rapiin%20Barbershop.">
+                    <i class="ti ti-brand-whatsapp" style="font-size:20px" aria-hidden="true"></i>
+                    Chat WhatsApp
+                </a>
+                <a id="cta-maps-hero" class="btn-maps"
+                    href="https://maps.google.com/?q=Jl+Contoh+Raya+No+12+Jakarta+Selatan">
+                    <i class="ti ti-map-pin" style="font-size:18px" aria-hidden="true"></i>
+                    Lihat Lokasi
+                </a>
+            </div>
+
+            <!-- ===== 2. INFO CEPAT ===== -->
+            <div class="card">
+                <p class="label">Info Cepat</p>
+                <div class="info-row">
+                    <div class="info-icon"><i class="ti ti-clock" aria-hidden="true"></i></div>
+                    <div>
+                        <p class="info-text-sub">Jam Buka</p>
+                        <p class="info-text-main">Senin–Sabtu, 08.00–20.00</p>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+                    <div>
+                        <p class="info-text-sub">Area</p>
+                        <p class="info-text-main">Jakarta Selatan</p>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-icon"><i class="ti ti-message-circle" aria-hidden="true"></i></div>
+                    <div>
+                        <p class="info-text-sub">Respon</p>
+                        <p class="info-text-main">Balas WhatsApp saat jam operasional</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 3. HIGHLIGHT LAYANAN ===== -->
+            <p class="label" style="padding:6px 4px 0;margin-bottom:10px">Layanan Kami</p>
+
+            <div class="svc-card">
+                <div>
+                    <p class="svc-name">Haircut</p>
+                    <p class="svc-desc">Potong rambut pria</p>
+                    <p class="svc-price">Rp35.000</p>
+                </div>
+                <a id="ask-haircut" class="btn-ask"
+                    href="https://wa.me/6281234567890?text=Halo%20Kak%2C%20saya%20mau%20tanya%20tentang%20Haircut%20di%20Rapiin%20Barbershop.">Tanya
+                    ini</a>
+            </div>
+
+            <div class="svc-card">
+                <div>
+                    <p class="svc-name">Hair Wash</p>
+                    <p class="svc-desc">Keramas setelah potong</p>
+                    <p class="svc-price">Rp15.000</p>
+                </div>
+                <a id="ask-hairwash" class="btn-ask"
+                    href="https://wa.me/6281234567890?text=Halo%20Kak%2C%20saya%20mau%20tanya%20tentang%20Hair%20Wash%20di%20Rapiin%20Barbershop.">Tanya
+                    ini</a>
+            </div>
+
+            <div class="svc-card">
+                <div>
+                    <p class="svc-name">Shave</p>
+                    <p class="svc-desc">Rapikan kumis/jenggot</p>
+                    <p class="svc-price">Rp20.000</p>
+                </div>
+                <a id="ask-shave" class="btn-ask"
+                    href="https://wa.me/6281234567890?text=Halo%20Kak%2C%20saya%20mau%20tanya%20tentang%20Shave%20di%20Rapiin%20Barbershop.">Tanya
+                    ini</a>
+            </div>
+
+            <div class="svc-card" style="margin-bottom:10px">
+                <div>
+                    <p class="svc-name">Kids Cut</p>
+                    <p class="svc-desc">Potong rambut anak</p>
+                    <p class="svc-price">Rp30.000</p>
+                </div>
+                <a id="ask-kidscut" class="btn-ask"
+                    href="https://wa.me/6281234567890?text=Halo%20Kak%2C%20saya%20mau%20tanya%20tentang%20Kids%20Cut%20di%20Rapiin%20Barbershop.">Tanya
+                    ini</a>
+            </div>
+
+            <!-- ===== 4. TENTANG SINGKAT ===== -->
+            <div class="about-card">
+                <p style="font-size:10px;font-weight:700;color:#6B7280;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">
+                    Tentang Kami</p>
+                <p style="font-size:14px;color:#F3F4F6;line-height:1.7">Rapiin Barbershop hadir untuk membantu kebutuhan
+                    grooming kamu dengan layanan yang praktis, ramah, dan bisa langsung dihubungi lewat WhatsApp kapan
+                    saja.</p>
+            </div>
+
+            <!-- ===== 5. LOKASI ===== -->
+            <div class="card">
+                <p class="label">Lokasi</p>
+                <div class="map-placeholder">
+                    <i class="ti ti-map-2" style="font-size:28px;color:#6B7280" aria-hidden="true"></i>
+                    <p style="font-size:12px;font-weight:600;color:#374151">Rapiin Barbershop</p>
+                </div>
+                <p style="font-size:13px;color:#374151;margin-bottom:14px;line-height:1.5">
+                    <i class="ti ti-map-pin"
+                        style="font-size:14px;color:#9CA3AF;vertical-align:-2px;margin-right:4px"
+                        aria-hidden="true"></i>
+                    Jl. Contoh Raya No. 12, Jakarta Selatan
+                </p>
+                <a id="cta-maps-section" class="btn-maps-full"
+                    href="https://maps.google.com/?q=Jl+Contoh+Raya+No+12+Jakarta+Selatan">
+                    <i class="ti ti-map-2" style="font-size:17px" aria-hidden="true"></i>
+                    Buka Google Maps
+                </a>
+            </div>
+
+            <!-- ===== 6. KONTAK & SOSIAL MEDIA ===== -->
+            <div class="card">
+                <p class="label">Hubungi Kami</p>
+                <p style="font-size:12px;color:#9CA3AF;margin-bottom:14px;line-height:1.5">Klik tombol di bawah untuk
+                    tanya stok, jadwal, atau info terbaru.</p>
+                <a id="contact-whatsapp" class="contact-row wa"
+                    href="https://wa.me/6281234567890?text=Halo%20Kak%2C%20saya%20mau%20tanya%20info%20Rapiin%20Barbershop.">
+                    <i class="ti ti-brand-whatsapp" style="font-size:22px;color:#25D366" aria-hidden="true"></i>
+                    <span style="font-size:14px;font-weight:700;color:#15803D">WhatsApp</span>
+                </a>
+                <a id="contact-instagram" class="contact-row ig" href="https://instagram.com/rapiinbarbershop">
+                    <i class="ti ti-brand-instagram" style="font-size:22px;color:#C13584" aria-hidden="true"></i>
+                    <span style="font-size:14px;font-weight:700;color:#7E22CE">@rapiinbarbershop</span>
+                </a>
+                <a id="contact-tiktok" class="contact-row tt" href="https://tiktok.com/@rapiinbarbershop">
+                    <i class="ti ti-brand-tiktok" style="font-size:22px;color:#111827" aria-hidden="true"></i>
+                    <span style="font-size:14px;font-weight:700;color:#374151">TikTok</span>
+                </a>
+            </div>
+
+            <!-- ===== 7. FOOTER ===== -->
+            <div class="footer">
+                <p style="font-size:11px;color:#9CA3AF;margin-bottom:3px">Dibuat dengan</p>
+                <p style="font-size:13px;font-weight:800;color:#111827;letter-spacing:.02em">Digytalab</p>
+                <p style="font-size:11px;color:#D1D5DB;margin-top:2px">Profil online untuk UMKM lokal</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
